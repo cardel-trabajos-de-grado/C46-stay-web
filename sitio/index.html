@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay</title>
+<meta name="description" content="Itinerarios de diez paradas según los gustos y la distancia. Trabajo de grado de Sebastián Cifuentes y Juan Manuel Hoyos.">
+<link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="ancho">
+  <h1>Stay</h1>
+  <p class="bajada">Escoja lo que le gusta y un punto de partida, y la página arma un recorrido de diez paradas por Tuluá.</p>
+  <p class="credito">Trabajo de grado de <strong>Sebastián Cifuentes Flórez</strong> y <strong>Juan Manuel Hoyos Contreras</strong>, Universidad del Valle, sede Tuluá, 2026. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+</div></header>
+<main class="ancho">
+<p class="caja"><strong>Lugares de ejemplo.</strong> Los nombres, las descripciones, las calificaciones y las posiciones son inventados.</p>
+  <form onsubmit="return false"><fieldset><legend>Sus gustos</legend><div id="gustos" class="fila"></div></fieldset>
+    <p class="fila"><label>Algo más que busque <input id="extra" autocomplete="off" placeholder="libros, pescado, piscina"></label></p>
+    <p class="fila"><label class="fila">Peso del gusto frente a la cercanía <input id="alfa" type="range" min="0" max="1" step="0.1"></label><output id="peso" for="alfa"></output></p>
+    <p id="puntos" class="fila"></p></form>
+  <div class="dos">
+    <section aria-labelledby="t-mapa"><h2 id="t-mapa">Mapa</h2><svg id="mapa" viewBox="0 0 550 550" role="img" aria-label="Mapa esquemático con el punto de partida, el radio de cinco kilómetros y las paradas numeradas"></svg><p class="suave">Toque el mapa para cambiar el punto de partida. El círculo marca cinco kilómetros.</p></section>
+    <section aria-labelledby="t-plan"><h2 id="t-plan">Itinerario</h2><p id="estado" role="status"></p>
+      <div class="fila"><button type="button" data-orden="ruta" aria-pressed="true">En orden de recorrido</button><button type="button" data-orden="distancia" aria-pressed="false">Por distancia</button><button type="button" id="otra" class="principal">Otro itinerario</button></div>
+      <ol id="paradas"></ol></section>
+  </div>
+</main>
+<footer><div class="ancho">
+  <p>El horario empieza a las 10:00 y calcula 45 minutos por parada y cinco kilómetros por hora a pie. La distancia es en línea recta.</p>
+  <p><a href="https://github.com/cardel-trabajos-de-grado/C46-stay-front">Aplicación original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C46-stay-serverless-app">servidor original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C46-stay-web">Código de esta página</a> · <a href="https://cardel.github.io/proyectos.html">Otros trabajos dirigidos</a></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

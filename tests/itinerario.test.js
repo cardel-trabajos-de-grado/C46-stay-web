@@ -1,0 +1,12 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { CENTRO, GUSTOS, LUGARES, aCoordenadas, aPlano } from "../sitio/lugares.js"; import { elegir, haversine, horario, puntuar, ruta, vectorizar } from "../sitio/itinerario.js";
+const base = vectorizar(LUGARES, GUSTOS), todos = Object.keys(GUSTOS), cuenta = (p) => p.reduce((c, l) => ({ ...c, [l.gusto]: (c[l.gusto] ?? 0) + 1 }), {});
+test("haversine con los valores de referencia del documento", () => { assert.ok(Math.abs(haversine({ lat: 0, lon: 0 }, { lat: 1, lon: 0 }) - 111.195) < 0.01); assert.ok(Math.abs(haversine({ lat: 48.8566, lon: 2.3522 }, { lat: 51.5074, lon: -0.1278 }) - 343.5) < 0.2); });
+test("el plano y las coordenadas se corresponden", () => { const p = aPlano(aCoordenadas(2, -1)); assert.ok(Math.abs(p.este - 2) < 1e-9 && Math.abs(p.norte + 1) < 1e-9); });
+test("cercanía: 0,16 a un kilómetro y 0,04 a cuatro", () => { assert.ok(Math.abs(puntuar(0, 1) - 0.16) < 1e-9); assert.ok(Math.abs(puntuar(0, 4) - 0.04) < 1e-9); });
+test("los extremos del peso dependen de un solo factor", () => { assert.equal(puntuar(0.7, 3, 1), 0.7); assert.equal(puntuar(0.7, 5, 0), 0); });
+test("diez paradas, cada gusto presente y máximo cuatro", () => { const { plan } = elegir(base, { gustos: todos.slice(0, 3), origen: CENTRO }), c = cuenta(plan); assert.equal(plan.length, 10); assert.equal(Object.keys(c).length, 3); assert.ok(Math.max(...Object.values(c)) <= 4); });
+test("el máximo se supera si no hay más gustos", () => { assert.equal(elegir(base, { gustos: ["Restaurante"], origen: CENTRO }).plan.length, 6); });
+test("los vistos solo vuelven cuando faltan", () => { const a = elegir(base, { gustos: todos, origen: CENTRO }).plan, v = a.map((l) => l.id), b = elegir(base, { gustos: todos, origen: CENTRO, vistos: v }).plan; assert.equal(b.filter((l) => v.includes(l.id)).length, 0); const h = elegir(base, { gustos: ["Heladería"], origen: CENTRO, vistos: [LUGARES.length - 1, LUGARES.length - 2, LUGARES.length - 3] }); assert.equal(h.plan.length, 3); assert.deepEqual(h.agotados, ["Heladería"]); });
+test("fuera del radio no hay plan", () => { const r = elegir(base, { gustos: ["Bar"], origen: aCoordenadas(40, 40) }); assert.equal(r.plan.length, 0); assert.deepEqual(r.sinLugares, ["Bar"]); });
+test("la ruta visita todo y arranca por lo más cercano", () => { const { plan } = elegir(base, { gustos: todos, origen: CENTRO }), r = ruta(CENTRO, plan); assert.equal(new Set(r.map((l) => l.id)).size, 10); assert.equal(r[0].id, plan[0].id); assert.match(horario(r)[0], /^10:/); });
