@@ -7,7 +7,7 @@ Arma un recorrido de diez paradas según los gustos de la persona y el punto de 
 | | |
 |---|---|
 | Trabajo de grado | Desarrollo de una aplicación móvil de turismo con inteligencia artificial para la recomendación personalizada, caracterización y promoción de lugares, eventos y negocios locales en la ciudad de Tuluá, Valle del Cauca |
-| Autores | Sebastián Cifuentes Flórez y Juan Manuel Hoyos Contreras |
+| Autores | Juan Manuel Hoyos Contreras y Sebastián Cifuentes Flórez |
 | Director | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2026 |
